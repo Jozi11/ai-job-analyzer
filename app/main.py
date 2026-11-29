@@ -3,6 +3,10 @@ from fastapi import FastAPI
 from app.models.job import Job
 from app.services import job_service
 
+from app.services.job_parser import parse_job_text
+from app.models.parsed_job import JobTextRequest
+from app.models.parsed_job import ParsedJob
+
 app = FastAPI(
     title="AI Job Analyzer",
     description="An application for CV analysis and job matching",
@@ -35,3 +39,9 @@ def create_job(job: Job):
 @app.get("/jobs")
 def get_jobs():
     return job_service.get_all_jobs()
+
+
+@app.post("/jobs/parse", response_model=ParsedJob)
+def parse_job(text_request: JobTextRequest):
+    return parse_job_text(text_request.text)
+
