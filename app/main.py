@@ -7,6 +7,11 @@ from app.services.job_parser import parse_job_text
 from app.models.parsed_job import JobTextRequest
 from app.models.parsed_job import ParsedJob
 
+from app.database import Base, engine
+from app.models.job_record import JobRecord  # noqa: F401  (registers the table)
+
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(
     title="AI Job Analyzer",
     description="An application for CV analysis and job matching",
