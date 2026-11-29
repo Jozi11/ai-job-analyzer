@@ -14,7 +14,7 @@ def extract_skills(text: str) -> list[str]:
 
 
 def extract_experience_years(text: str) -> int | None:
-    match = re.search(r'(\d+)\s*\+?\s*-?\s*years?', text, re.IGNORECASE)
+    match = re.search(r'(\d+)\s*\+?\s*-?\s*(?:years?|jahre?n?)\b', text, re.IGNORECASE)
     return int(match.group(1)) if match else None
 
 
