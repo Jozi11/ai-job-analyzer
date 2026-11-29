@@ -26,6 +26,7 @@ def extract_experience_years(text: str) -> int | None:
 
 def parse_job_text(text: str) -> ParsedJob:
     lines = text.strip().splitlines()
+    # Assumes the title is the first line; single-line input is not handled.
     title = lines[0].strip() if lines else ""
     skills = extract_skills(text)
     experience_years = extract_experience_years(text)

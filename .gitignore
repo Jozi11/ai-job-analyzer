@@ -224,3 +224,5 @@ __marimo__/
 
 # Local experiments with real job ads
 try_parser.py
+
+jobs.db
