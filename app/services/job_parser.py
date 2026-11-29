@@ -2,13 +2,19 @@ import re
 
 from app.models.parsed_job import ParsedJob
 
-KNOWN_SKILLS = ["Python", "SQL", "Git", "Docker", "Statistics"]
+SKILL_ALIASES = {
+    "Python": ["Python"],
+    "SQL": ["SQL"],
+    "Git": ["Git"],
+    "Docker": ["Docker"],
+    "Statistics": ["Statistics", "Statistik"],
+}
 
 
 def extract_skills(text: str) -> list[str]:
     skills = []
-    for skill in KNOWN_SKILLS:
-        if re.search(rf'\b{re.escape(skill)}\b', text, re.IGNORECASE):
+    for skill, aliases in SKILL_ALIASES.items():
+        if any(re.search(rf'\b{re.escape(alias)}\b', text, re.IGNORECASE) for alias in aliases):
             skills.append(skill)
     return skills
 

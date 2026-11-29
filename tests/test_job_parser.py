@@ -40,3 +40,13 @@ def test_experience_years_with_hyphen():
 def test_experience_years_with_plus_sign():
     text = "Data Analyst\nWe need 2+ years of experience."
     assert parse_job_text(text).experience_years == 2
+
+
+def test_experience_years_german():
+    text = "Data Analyst\nWir erwarten 3 Jahre Berufserfahrung."
+    assert parse_job_text(text).experience_years == 3
+
+
+def test_skill_alias_german():
+    text = "Data Analyst\nKenntnisse in Statistik und Python."
+    assert parse_job_text(text).required_skills == ["Python", "Statistics"]
