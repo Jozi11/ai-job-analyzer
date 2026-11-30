@@ -69,4 +69,3 @@ tests/        pytest tests
 ## Known limitations
 
 - The parser recognizes only a fixed set of skills and assumes the title is the first line of the text
-- Tests currently share the same SQLite file as the running app
