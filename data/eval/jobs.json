@@ -1,0 +1,102 @@
+[
+  {
+    "id": "en-01",
+    "language": "en",
+    "text": "Junior Data Analyst\nWe need 2 years of experience with Python and SQL.",
+    "expected": {
+      "title": "Junior Data Analyst",
+      "required_skills": ["Python", "SQL"],
+      "experience_years": 2
+    }
+  },
+  {
+    "id": "de-02",
+    "language": "de",
+    "text": "Senior Backend Developer (m/w/d)\nDu bringst mindestens 5 Jahre Erfahrung in Java und Spring Boot mit. Kenntnisse in Docker sind von Vorteil.",
+    "expected": {
+      "title": "Senior Backend Developer",
+      "required_skills": ["Java", "Spring Boot", "Docker"],
+      "experience_years": 5
+    }
+  },
+  {
+    "id": "en-03",
+    "language": "en",
+    "text": "DevOps Engineer\nWe are looking for someone with 3-5 years of experience in AWS, Terraform and Kubernetes. Familiarity with GitLab CI is a plus.",
+    "expected": {
+      "title": "DevOps Engineer",
+      "required_skills": ["AWS", "Terraform", "Kubernetes", "GitLab"],
+      "experience_years": "3"
+    }
+  },
+  {
+    "id": "de-04",
+    "language": "de",
+    "text": "Data Scientist\nWir suchen eine Person mit fundierten Kenntnissen in Statistik, R und Python. Berufserfahrung von 4 Jahren wird vorausgesetzt.",
+    "expected": {
+      "title": "Data Scientist",
+      "required_skills": ["Statistics", "R", "Python"],
+      "experience_years": 4
+    }
+  },
+  {
+    "id": "en-05",
+    "language": "en",
+    "text": "Frontend Developer\nJoin our team! You should have 1 year of experience with React, TypeScript and CSS. Knowledge of Git is required.",
+    "expected": {
+      "title": "Frontend Developer",
+      "required_skills": ["React", "TypeScript", "CSS", "Git"],
+      "experience_years": 1
+    }
+  },
+  {
+    "id": "de-06",
+    "language": "de",
+    "text": "Machine Learning Engineer\nWir bieten eine spannende Stelle im Bereich ML. Kenntnisse in TensorFlow, PyTorch und Python sind erforderlich. Erfahrung mit GitLab und CI/CD wünschenswert.",
+    "expected": {
+      "title": "Machine Learning Engineer",
+      "required_skills": ["TensorFlow", "PyTorch", "Python", "GitLab", "CI/CD"],
+      "experience_years": null
+    }
+  },
+  {
+    "id": "en-07",
+    "language": "en",
+    "text": "Cloud Architect\nWe need 7 years of experience in Azure and networking. Experience with Terraform and Ansible is required.",
+    "expected": {
+      "title": "Cloud Architect",
+      "required_skills": ["Azure", "Terraform", "Ansible"],
+      "experience_years": 7
+    }
+  },
+  {
+    "id": "de-08",
+    "language": "de",
+    "text": "Software Tester (m/w/d)\nDu hast 2 Jahre Erfahrung mit Selenium und Java. Kenntnisse in Jira und GitLab sind von Vorteil.",
+    "expected": {
+      "title": "Software Tester",
+      "required_skills": ["Selenium", "Java", "Jira", "GitLab"],
+      "experience_years": 2
+    }
+  },
+  {
+    "id": "en-09",
+    "language": "en",
+    "text": "Business Intelligence Analyst\nLooking for 3 years of experience with Power BI, SQL and Excel. Statistics background is a plus.",
+    "expected": {
+      "title": "Business Intelligence Analyst",
+      "required_skills": ["Power BI", "SQL", "Excel", "Statistics"],
+      "experience_years": 3
+    }
+  },
+  {
+    "id": "de-10",
+    "language": "de",
+    "text": "Fullstack Entwickler\nWir suchen Verstärkung für unser Team. Du arbeitest mit Node.js, Vue.js und PostgreSQL. Erfahrung mit Docker und GitLab CI ist wünschenswert.",
+    "expected": {
+      "title": "Fullstack Entwickler",
+      "required_skills": ["Node.js", "Vue.js", "PostgreSQL", "Docker", "GitLab"],
+      "experience_years": null
+    }
+  }
+]
