@@ -226,3 +226,5 @@ __marimo__/
 try_parser.py
 
 jobs.db
+
+test_jobs.db
