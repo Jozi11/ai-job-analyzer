@@ -50,3 +50,7 @@ def test_experience_years_german():
 def test_skill_alias_german():
     text = "Data Analyst\nKenntnisse in Statistik und Python."
     assert parse_job_text(text).required_skills == ["Python", "Statistics"]
+
+def test_experience_years_range_uses_lower_bound():
+    text = "DevOps Engineer\nWe need 3-5 years of experience."
+    assert parse_job_text(text).experience_years == 3
