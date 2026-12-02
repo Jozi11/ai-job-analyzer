@@ -26,7 +26,7 @@
     "expected": {
       "title": "DevOps Engineer",
       "required_skills": ["AWS", "Terraform", "Kubernetes", "GitLab"],
-      "experience_years": "3"
+      "experience_years": 3
     }
   },
   {
@@ -55,7 +55,7 @@
     "text": "Machine Learning Engineer\nWir bieten eine spannende Stelle im Bereich ML. Kenntnisse in TensorFlow, PyTorch und Python sind erforderlich. Erfahrung mit GitLab und CI/CD wünschenswert.",
     "expected": {
       "title": "Machine Learning Engineer",
-      "required_skills": ["TensorFlow", "PyTorch", "Python", "GitLab", "CI/CD"],
+      "required_skills": ["Machine Learning", "TensorFlow", "PyTorch", "Python", "GitLab", "CI/CD"],
       "experience_years": null
     }
   },
