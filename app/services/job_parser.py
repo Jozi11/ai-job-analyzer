@@ -8,6 +8,21 @@ SKILL_ALIASES = {
     "Git": ["Git"],
     "Docker": ["Docker"],
     "Statistics": ["Statistics", "Statistik"],
+    "JavaScript": ["JavaScript", "Javascript", "Java Script"],
+    "TypeScript": ["TypeScript", "Typescript"],
+    "Java": ["Java"],
+    "Kubernetes": ["Kubernetes", "K8s", "K8S"],
+    "Terraform": ["Terraform"],
+    "AWS": ["AWS", "Amazon Web Services"],
+    "Azure": ["Azure", "Microsoft Azure"],
+    "PostgreSQL": ["PostgreSQL", "Postgres", "Postgre SQL"],
+    "MongoDB": ["MongoDB", "Mongo"],
+    "React": ["React", "React.js", "ReactJS"],
+    "Node.js": ["Node.js", "NodeJS"],
+    "Machine Learning": ["Machine Learning", "ML", "Maschinelles Lernen"],
+    "Data Science": ["Data Science", "Datenwissenschaft"],
+    "CI/CD": ["CI/CD", "CICD", "Continuous Integration", "Continuous Delivery", "Continuous Deployment"],
+    "Agile": ["Agile", "Agil", "Scrum", "Kanban"]
 }
 
 
@@ -20,7 +35,11 @@ def extract_skills(text: str) -> list[str]:
 
 
 def extract_experience_years(text: str) -> int | None:
-    match = re.search(r'(\d+)\s*\+?\s*-?\s*(?:years?|jahre?n?)\b', text, re.IGNORECASE)
+    match = re.search(
+        r"(\d+)(?:\s*-\s*\d+)?\s*\+?\s*-?\s*(?:years?|jahre?n?)\b",
+        text,
+        re.IGNORECASE,
+    )
     return int(match.group(1)) if match else None
 
 
