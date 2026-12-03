@@ -22,3 +22,8 @@ def test_aggregate_scores_without_predictions():
     assert scores["precision"] == 0.0
     assert scores["recall"] == 0.0
     assert scores["f1"] == 0.0
+
+
+def test_skill_counts_ignores_spelling_variants():
+    counts = skill_counts(predicted=["REST API", "Postgres"], expected=["REST APIs", "PostgreSQL"])
+    assert counts == {"tp": 2, "fp": 0, "fn": 0}
