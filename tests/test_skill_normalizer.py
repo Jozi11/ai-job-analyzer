@@ -2,6 +2,9 @@ import pytest
 
 from app.services.skill_normalizer import normalize_skill
 
+from app.services.skill_normalizer import SKILL_VARIANTS
+
+
 
 def test_ignores_case_and_whitespace():
     assert normalize_skill("  python ") == normalize_skill("Python")
@@ -36,3 +39,9 @@ def test_different_skills_stay_different(a, b):
 
 def test_unknown_skill_is_kept():
     assert normalize_skill("Ahrefs") == normalize_skill("ahrefs")
+
+
+def test_every_variant_maps_to_its_standard_name():
+    for standard, variants in SKILL_VARIANTS.items():
+        for spelling in variants:
+            assert normalize_skill(spelling) == normalize_skill(standard)
