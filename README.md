@@ -13,7 +13,7 @@ An application that analyzes job ads and, in later stages, compares them with a 
 
 ## Evaluation
 
-The rule-based parser is evaluated on hand-written job ads (see `data/eval/LABELING.md`). The parser is frozen at the git tag `parser-baseline`, which serves as the baseline for the later LLM comparison.
+The rule-based parser is evaluated on hand-written job ads (see `data/eval/LABELING.md`). The parser is frozen at the git tag `parser-baseline-v2`. (The earlier tag `parser-baseline` predates the title rule for gender suffixes; the dev title accuracy there is 8/10.), which serves as the baseline for the later LLM comparison.
 
 | Split | Ads | Skill precision | Skill recall | Title | Experience years |
 |-------|-----|-----------------|--------------|-------|------------------|

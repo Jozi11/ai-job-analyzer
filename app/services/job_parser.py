@@ -25,6 +25,11 @@ SKILL_ALIASES = {
     "Agile": ["Agile", "Agil", "Scrum", "Kanban"]
 }
 
+GENDER_SUFFIX_RE = re.compile(
+    r"\s*\(?\s*\b[mwfdx]\s*/\s*[mwfdx]\s*(?:/\s*(?:[mwfdx]|divers\w*)\s*)?\)?\s*$",
+    re.IGNORECASE,
+)
+
 
 def extract_skills(text: str) -> list[str]:
     skills = []
@@ -47,6 +52,7 @@ def parse_job_text(text: str) -> ParsedJob:
     lines = text.strip().splitlines()
     # Assumes the title is the first line; single-line input is not handled.
     title = lines[0].strip() if lines else ""
+    title = GENDER_SUFFIX_RE.sub("", title).strip()
     skills = extract_skills(text)
     experience_years = extract_experience_years(text)
     return ParsedJob(title=title, required_skills=skills, experience_years=experience_years)

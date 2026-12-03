@@ -25,6 +25,7 @@ def evaluate_job(job: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "id": job["id"],
+        "split": job["split"],
         "language": job["language"],
         "title": parsed.title,
         "expected_title": expected["title"],
@@ -78,6 +79,10 @@ def main() -> None:
     results = [evaluate_job(job) for job in jobs]
 
     print_summary("all", summarize(results))
+    for split in sorted({r["split"] for r in results}):
+        subset = [r for r in results if r["split"] == split]
+        print_summary(split, summarize(subset))
+
     for language in sorted({r["language"] for r in results}):
         subset = [r for r in results if r["language"] == language]
         print_summary(language, summarize(subset))

@@ -1,6 +1,7 @@
 [
   {
     "id": "en-01",
+    "split": "dev",
     "language": "en",
     "text": "Junior Data Analyst\nWe need 2 years of experience with Python and SQL.",
     "expected": {
@@ -11,6 +12,7 @@
   },
   {
     "id": "de-02",
+    "split": "dev",
     "language": "de",
     "text": "Senior Backend Developer (m/w/d)\nDu bringst mindestens 5 Jahre Erfahrung in Java und Spring Boot mit. Kenntnisse in Docker sind von Vorteil.",
     "expected": {
@@ -21,6 +23,7 @@
   },
   {
     "id": "en-03",
+    "split": "dev",
     "language": "en",
     "text": "DevOps Engineer\nWe are looking for someone with 3-5 years of experience in AWS, Terraform and Kubernetes. Familiarity with GitLab CI is a plus.",
     "expected": {
@@ -31,6 +34,7 @@
   },
   {
     "id": "de-04",
+    "split": "dev",
     "language": "de",
     "text": "Data Scientist\nWir suchen eine Person mit fundierten Kenntnissen in Statistik, R und Python. Berufserfahrung von 4 Jahren wird vorausgesetzt.",
     "expected": {
@@ -41,6 +45,7 @@
   },
   {
     "id": "en-05",
+    "split": "dev",
     "language": "en",
     "text": "Frontend Developer\nJoin our team! You should have 1 year of experience with React, TypeScript and CSS. Knowledge of Git is required.",
     "expected": {
@@ -51,6 +56,7 @@
   },
   {
     "id": "de-06",
+    "split": "dev",
     "language": "de",
     "text": "Machine Learning Engineer\nWir bieten eine spannende Stelle im Bereich ML. Kenntnisse in TensorFlow, PyTorch und Python sind erforderlich. Erfahrung mit GitLab und CI/CD wünschenswert.",
     "expected": {
@@ -61,6 +67,7 @@
   },
   {
     "id": "en-07",
+    "split": "dev",
     "language": "en",
     "text": "Cloud Architect\nWe need 7 years of experience in Azure and networking. Experience with Terraform and Ansible is required.",
     "expected": {
@@ -71,6 +78,7 @@
   },
   {
     "id": "de-08",
+    "split": "dev",
     "language": "de",
     "text": "Software Tester (m/w/d)\nDu hast 2 Jahre Erfahrung mit Selenium und Java. Kenntnisse in Jira und GitLab sind von Vorteil.",
     "expected": {
@@ -81,6 +89,7 @@
   },
   {
     "id": "en-09",
+    "split": "dev",
     "language": "en",
     "text": "Business Intelligence Analyst\nLooking for 3 years of experience with Power BI, SQL and Excel. Statistics background is a plus.",
     "expected": {
@@ -91,12 +100,233 @@
   },
   {
     "id": "de-10",
+    "split": "dev",
     "language": "de",
     "text": "Fullstack Entwickler\nWir suchen Verstärkung für unser Team. Du arbeitest mit Node.js, Vue.js und PostgreSQL. Erfahrung mit Docker und GitLab CI ist wünschenswert.",
     "expected": {
       "title": "Fullstack Entwickler",
       "required_skills": ["Node.js", "Vue.js", "PostgreSQL", "Docker", "GitLab"],
       "experience_years": null
+    }
+  },
+  {
+    "id": "en-11",
+    "split": "test",
+    "language": "en",
+    "text": "Marketing Data Analyst\nWe are seeking a Marketing Data Analyst to join our growth team. You will analyze campaign performance and build dashboards.\n\nRequirements:\n- 3+ years of experience in marketing analytics\n- Solid knowledge of SQL and Python\n- Experience with Google Analytics and Tableau\n- Familiarity with A/B testing is a plus",
+    "expected": {
+      "title": "Marketing Data Analyst",
+      "required_skills": ["SQL", "Python", "Google Analytics", "Tableau", "A/B Testing"],
+      "experience_years": 3
+    }
+  },
+  {
+    "id": "en-12",
+    "split": "test",
+    "language": "en",
+    "text": "Financial Controller\nAs a Financial Controller, you will be responsible for monthly reporting and budgeting processes. You bring at least 4 years of experience in controlling. Strong skills in Excel and SAP are essential. Knowledge of Power BI is advantageous.",
+    "expected": {
+      "title": "Financial Controller",
+      "required_skills": ["Excel", "SAP", "Power BI"],
+      "experience_years": 4
+    }
+  },
+  {
+    "id": "en-13",
+    "split": "test",
+    "language": "en",
+    "text": "Frontend Developer\nWe are looking for a Frontend Developer with experience in React and TypeScript. You should have 2 years of experience building modern web applications. Familiarity with Figma and REST APIs is a plus.",
+    "expected": {
+      "title": "Frontend Developer",
+      "required_skills": ["React", "TypeScript", "Figma", "REST APIs"],
+      "experience_years": 2
+    }
+  },
+  {
+    "id": "en-14",
+    "split": "test",
+    "language": "en",
+    "text": "Data Scientist\nJoin our data science team to build predictive models and extract insights from large datasets.\n\nWhat you bring:\n- Experience with Python and scikit-learn\n- Strong background in Statistics\n- Knowledge of SQL databases\n- Experience with TensorFlow is a plus\n- No minimum years of experience required — we value skills over seniority",
+    "expected": {
+      "title": "Data Scientist",
+      "required_skills": ["Python", "scikit-learn", "Statistics", "SQL", "TensorFlow"],
+      "experience_years": 0
+    }
+  },
+  {
+    "id": "en-15",
+    "split": "test",
+    "language": "en",
+    "text": "Product Manager\nWe need a Product Manager to drive our B2B platform. You have at least 5 years of experience in product management. You are proficient in Jira and Confluence. Experience with Agile methodologies and user research is required. Knowledge of SQL is a plus.",
+    "expected": {
+      "title": "Product Manager",
+      "required_skills": ["Jira", "Confluence", "Agile", "User Research", "SQL"],
+      "experience_years": 5
+    }
+  },
+  {
+    "id": "en-16",
+    "split": "test",
+    "language": "en",
+    "text": "Cloud Architect\nWe are hiring a Cloud Architect with 6+ years of experience in cloud infrastructure. Deep knowledge of AWS and Azure is required. You should be familiar with Kubernetes and Terraform. Experience with CI/CD pipelines is advantageous.",
+    "expected": {
+      "title": "Cloud Architect",
+      "required_skills": ["AWS", "Azure", "Kubernetes", "Terraform", "CI/CD"],
+      "experience_years": 6
+    }
+  },
+  {
+    "id": "en-17",
+    "split": "test",
+    "language": "en",
+    "text": "UX Designer\nWe are looking for a UX Designer to craft intuitive user experiences. You have 3 years of experience in UX design. Proficiency in Figma and Sketch is required. Experience with usability testing and HTML is a plus.",
+    "expected": {
+      "title": "UX Designer",
+      "required_skills": ["Figma", "Sketch", "Usability Testing", "HTML"],
+      "experience_years": 3
+    }
+  },
+  {
+    "id": "en-18",
+    "split": "test",
+    "language": "en",
+    "text": "Business Intelligence Analyst\nAs a BI Analyst, you will design reports and support decision-making. You bring at least 2 years of experience in business intelligence. Strong skills in Power BI and SQL are essential. Knowledge of Python and Excel is beneficial.",
+    "expected": {
+      "title": "Business Intelligence Analyst",
+      "required_skills": ["Power BI", "SQL", "Python", "Excel"],
+      "experience_years": 2
+    }
+  },
+  {
+    "id": "en-19",
+    "split": "test",
+    "language": "en",
+    "text": "Backend Engineer\nWe are seeking a Backend Engineer to build scalable microservices.\n\nYour profile:\n- 4 years of experience in backend development\n- Strong knowledge of Java and Spring Boot\n- Experience with PostgreSQL and Docker\n- Familiarity with Kafka is a plus",
+    "expected": {
+      "title": "Backend Engineer",
+      "required_skills": ["Java", "Spring Boot", "PostgreSQL", "Docker", "Kafka"],
+      "experience_years": 4
+    }
+  },
+  {
+    "id": "en-20",
+    "split": "test",
+    "language": "en",
+    "text": "SEO Specialist\nWe need an SEO Specialist to improve our organic search performance. You have experience with Google Search Console and Ahrefs. Knowledge of HTML and CSS is required. Experience with Google Ads is advantageous. No specific years of experience required.",
+    "expected": {
+      "title": "SEO Specialist",
+      "required_skills": ["Google Search Console", "Ahrefs", "HTML", "CSS", "Google Ads"],
+      "experience_years": 0
+    }
+  },
+  {
+    "id": "de-21",
+    "split": "test",
+    "language": "de",
+    "text": "Marketing Analyst\nWir suchen einen Marketing Analysten für unser Growth-Team. Du analysierst Kampagnenperformance und erstellst Dashboards.\n\nDein Profil:\n- Mindestens 3 Jahre Erfahrung im Marketing Analytics\n- Fundierte Kenntnisse in SQL und Python\n- Erfahrung mit Google Analytics und Tableau\n- Kenntnisse in A/B-Testing sind von Vorteil",
+    "expected": {
+      "title": "Marketing Analyst",
+      "required_skills": ["SQL", "Python", "Google Analytics", "Tableau", "A/B Testing"],
+      "experience_years": 3
+    }
+  },
+  {
+    "id": "de-22",
+    "split": "test",
+    "language": "de",
+    "text": "Controller\nAls Controller bist du für das Monatsreporting und die Budgetplanung verantwortlich. Du bringst mindestens 4 Jahre Erfahrung im Controlling mit. Sehr gute Kenntnisse in Excel und SAP sind erforderlich. Kenntnisse in Power BI sind wünschenswert.",
+    "expected": {
+      "title": "Controller",
+      "required_skills": ["Excel", "SAP", "Power BI"],
+      "experience_years": 4
+    }
+  },
+  {
+    "id": "de-23",
+    "split": "test",
+    "language": "de",
+    "text": "Frontend Developer\nWir suchen einen Frontend Developer mit Erfahrung in React und TypeScript. Du hast 2 Jahre Erfahrung in der Entwicklung moderner Webanwendungen. Kenntnisse in Figma und REST APIs sind ein Plus.",
+    "expected": {
+      "title": "Frontend Developer",
+      "required_skills": ["React", "TypeScript", "Figma", "REST APIs"],
+      "experience_years": 2
+    }
+  },
+  {
+    "id": "de-24",
+    "split": "test",
+    "language": "de",
+    "text": "Data Scientist\nWerde Teil unseres Data-Science-Teams und entwickle prädiktive Modelle.\n\nDas bringst du mit:\n- Erfahrung mit Python und scikit-learn\n- Fundierte Kenntnisse in Statistics\n- Kenntnisse in SQL-Datenbanken\n- Erfahrung mit TensorFlow ist von Vorteil\n- Keine Mindestberufserfahrung erforderlich",
+    "expected": {
+      "title": "Data Scientist",
+      "required_skills": ["Python", "scikit-learn", "Statistics", "SQL", "TensorFlow"],
+      "experience_years": 0
+    }
+  },
+  {
+    "id": "de-25",
+    "split": "test",
+    "language": "de",
+    "text": "Product Manager\nWir benötigen einen Product Manager für unsere B2B-Plattform. Du hast mindestens 5 Jahre Erfahrung im Produktmanagement. Du bist versiert in Jira und Confluence. Erfahrung mit Agile Methoden und User Research ist erforderlich. Kenntnisse in SQL sind ein Plus.",
+    "expected": {
+      "title": "Product Manager",
+      "required_skills": ["Jira", "Confluence", "Agile", "User Research", "SQL"],
+      "experience_years": 5
+    }
+  },
+  {
+    "id": "de-26",
+    "split": "test",
+    "language": "de",
+    "text": "Cloud Architect\nWir stellen einen Cloud Architect mit 6+ Jahren Erfahrung in Cloud-Infrastruktur ein. Fundierte Kenntnisse in AWS und Azure sind erforderlich. Du solltest mit Kubernetes und Terraform vertraut sein. Erfahrung mit CI/CD-Pipelines ist von Vorteil.",
+    "expected": {
+      "title": "Cloud Architect",
+      "required_skills": ["AWS", "Azure", "Kubernetes", "Terraform", "CI/CD"],
+      "experience_years": 6
+    }
+  },
+  {
+    "id": "de-27",
+    "split": "test",
+    "language": "de",
+    "text": "UX Designer\nWir suchen einen UX Designer für intuitive Nutzererlebnisse. Du hast 3 Jahre Erfahrung im UX-Design. Kenntnisse in Figma und Sketch sind erforderlich. Erfahrung mit Usability Testing und HTML sind ein Plus.",
+    "expected": {
+      "title": "UX Designer",
+      "required_skills": ["Figma", "Sketch", "Usability Testing", "HTML"],
+      "experience_years": 3
+    }
+  },
+  {
+    "id": "de-28",
+    "split": "test",
+    "language": "de",
+    "text": "Business Intelligence Analyst\nAls BI Analyst erstellst du Reports und unterstützt die Entscheidungsfindung. Du bringt mindestens 2 Jahre Erfahrung im Business Intelligence mit. Sehr gute Kenntnisse in Power BI und SQL sind erforderlich. Kenntnisse in Python und Excel sind von Vorteil.",
+    "expected": {
+      "title": "Business Intelligence Analyst",
+      "required_skills": ["Power BI", "SQL", "Python", "Excel"],
+      "experience_years": 2
+    }
+  },
+  {
+    "id": "de-29",
+    "split": "test",
+    "language": "de",
+    "text": "Backend Engineer\nWir suchen einen Backend Engineer für skalierbare Microservices.\n\nDein Profil:\n- 4 Jahre Erfahrung in der Backend-Entwicklung\n- Fundierte Kenntnisse in Java und Spring Boot\n- Erfahrung mit PostgreSQL und Docker\n- Kenntnisse in Kafka sind von Vorteil",
+    "expected": {
+      "title": "Backend Engineer",
+      "required_skills": ["Java", "Spring Boot", "PostgreSQL", "Docker", "Kafka"],
+      "experience_years": 4
+    }
+  },
+  {
+    "id": "de-30",
+    "split": "test",
+    "language": "de",
+    "text": "SEO Specialist\nWir suchen einen SEO Specialist zur Verbesserung unserer organischen Sichtbarkeit. Du hast Erfahrung mit Google Search Console und Ahrefs. Kenntnisse in HTML und CSS sind erforderlich. Erfahrung mit Google Ads ist von Vorteil. Keine spezifische Berufserfahrung erforderlich.",
+    "expected": {
+      "title": "SEO Specialist",
+      "required_skills": ["Google Search Console", "Ahrefs", "HTML", "CSS", "Google Ads"],
+      "experience_years": 0
     }
   }
 ]

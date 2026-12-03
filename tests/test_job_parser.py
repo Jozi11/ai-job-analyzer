@@ -1,3 +1,5 @@
+import pytest
+
 from app.services.job_parser import parse_job_text
 
 JOB_TEXT = """Junior Data Analyst
@@ -54,3 +56,11 @@ def test_skill_alias_german():
 def test_experience_years_range_uses_lower_bound():
     text = "DevOps Engineer\nWe need 3-5 years of experience."
     assert parse_job_text(text).experience_years == 3
+
+@pytest.mark.parametrize(
+    "suffix",
+    ["(m/w/d)", "(w/m/x)", "(m/f/d)", "m/w/d", "(m/w/divers)", "(m / w / d)", "(M/W/D)"],
+)
+def test_title_strips_gender_suffix(suffix):
+    text = f"Data Analyst {suffix}\nWe need Python."
+    assert parse_job_text(text).title == "Data Analyst"

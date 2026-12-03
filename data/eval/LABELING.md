@@ -4,7 +4,7 @@ Rules used to label `jobs.json`. They apply to every entry equally.
 
 ## Splits
 - `dev` (ids 01-10): used to build and debug the rule-based parser.
-- `test` (ids 11-30): written and labeled before running the parser; the parser is frozen at the git tag `parser-baseline`. Test labels are not changed based on parser output. Only pure format errors (e.g. a wrong type) may be fixed.
+- `test` (ids 11-30): written and labeled before running the parser; Test labels were written before the parser was first run on them. The git history cannot show this, because the test ads were committed afterwards. Test labels are not changed based on parser output. Only pure format errors (e.g. a wrong type) may be fixed.
 - Ids 11-20 (English) and 21-30 (German) are translations of each other, so the test set holds 10 distinct ads in two languages.
 
 ## Title
