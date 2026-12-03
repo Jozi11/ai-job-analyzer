@@ -11,6 +11,27 @@ An application that analyzes job ads and, in later stages, compares them with a 
 - Jobs are stored in SQLite via SQLAlchemy
 - Automated tests with pytest
 
+## Evaluation
+
+The rule-based parser is evaluated on hand-written job ads (see `data/eval/LABELING.md`). The parser is frozen at the git tag `parser-baseline`, which serves as the baseline for the later LLM comparison.
+
+| Split | Ads | Skill precision | Skill recall | Title | Experience years |
+|-------|-----|-----------------|--------------|-------|------------------|
+| dev   | 10  | 23/23 (1.00)    | 23/38 (0.61) | 10/10 | 10/10            |
+| test  | 20  | 38/39 (0.97)    | 38/90 (0.42) | 20/20 | 16/20 (0.80)     |
+
+Run it with `python -m scripts.evaluate_parser`.
+
+How to read this:
+- The parser only knows a fixed list of 20 skills. All 52 missed skills in the test set are outside that list, so recall measures vocabulary coverage, not the quality of the rules. Skills the parser knows are found reliably.
+- The dev set was used to build the rules; the test set was not. The gap in recall (0.61 vs 0.42) shows how optimistic the dev numbers are.
+- The test set has 10 distinct ads (each written in English and German), so the numbers are rough. English and German recall are identical (19/45 each).
+
+Known limitations:
+- Skills outside the alias list are never found.
+- Matching is context-free: "data science team" is read as the skill `Data Science`.
+- "No experience required" and "no statement" cannot be told apart; the parser returns `null` for both (4 of the 4 test errors on experience).
+
 ## Planned
 
 - CV parser
