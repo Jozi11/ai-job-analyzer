@@ -1,15 +1,9 @@
-from typing import Any, Callable
-
-from app.services.skill_normalizer import normalize_skill
-
-from app.models.parsed_job import ParsedJob
-from app.services.llm_extractor import ExtractionError
-
-
 def skill_counts(predicted, expected):
-    tp = len(set(predicted) & set(expected))
-    fp = len(set(predicted) - set(expected))
-    fn = len(set(expected) - set(predicted))
+    predicted_skills = {normalize_skill(skill) for skill in predicted}
+    expected_skills = {normalize_skill(skill) for skill in expected}
+    tp = len(predicted_skills & expected_skills)
+    fp = len(predicted_skills - expected_skills)
+    fn = len(expected_skills - predicted_skills)
     return {"tp": tp, "fp": fp, "fn": fn}
 
 
