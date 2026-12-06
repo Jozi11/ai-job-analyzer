@@ -1,3 +1,9 @@
+from typing import Any, Callable
+
+from app.models.parsed_job import ParsedJob
+from app.services.llm_extractor import ExtractionError
+from app.services.skill_normalizer import normalize_skill
+
 def skill_counts(predicted, expected):
     predicted_skills = {normalize_skill(skill) for skill in predicted}
     expected_skills = {normalize_skill(skill) for skill in expected}
