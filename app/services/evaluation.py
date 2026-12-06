@@ -29,43 +29,44 @@ def _normalize_title(title: str) -> str:
     return title.strip().casefold()
 
 
+def _by_key(skills) -> dict[str, str]:
+    return {normalize_skill(skill): skill for skill in skills}
+
+
 def evaluate_case(
     case: dict[str, Any], extract: Callable[[str], ParsedJob]
 ) -> dict[str, Any]:
     expected = case["expected"]
-    expected_skills = set(expected["required_skills"])
+    raw_response = None
 
     try:
         parsed = extract(case["text"])
-    except ExtractionError:
-        title = None
-        experience_years = None
-        predicted_skills = set()
-        skills = skill_counts([], expected_skills)
-        title_hit = False
-        experience_hit = False
-        failed = True
-    else:
-        title = parsed.title
-        experience_years = parsed.experience_years
-        predicted_skills = set(parsed.required_skills)
-        skills = skill_counts(parsed.required_skills, expected_skills)
-        title_hit = _normalize_title(parsed.title) == _normalize_title(expected["title"])
-        experience_hit = parsed.experience_years == expected["experience_years"]
-        failed = False
+    except ExtractionError as error:
+        parsed = None
+        raw_response = error.raw_response
+
+    ok = parsed is not None
+    predicted_skills = parsed.required_skills if ok else []
+    predicted_by_key = _by_key(predicted_skills)
+    expected_by_key = _by_key(expected["required_skills"])
 
     return {
         "id": case["id"],
         "split": case["split"],
         "language": case["language"],
-        "title": title,
+        "failed": not ok,
+        "raw_response": raw_response,
+        "title": parsed.title if ok else None,
         "expected_title": expected["title"],
-        "experience_years": experience_years,
+        "title_hit": ok and _normalize_title(parsed.title) == _normalize_title(expected["title"]),
+        "experience_years": parsed.experience_years if ok else None,
         "expected_experience_years": expected["experience_years"],
-        "title_hit": title_hit,
-        "experience_hit": experience_hit,
-        "skills": skills,
-        "missing": sorted(expected_skills - predicted_skills),
-        "extra": sorted(predicted_skills - expected_skills),
-        "failed": failed,
+        "experience_hit": ok and parsed.experience_years == expected["experience_years"],
+        "skills": skill_counts(predicted_skills, expected["required_skills"]),
+        "missing": sorted(
+            expected_by_key[key] for key in expected_by_key.keys() - predicted_by_key.keys()
+        ),
+        "extra": sorted(
+            predicted_by_key[key] for key in predicted_by_key.keys() - expected_by_key.keys()
+        ),
     }
