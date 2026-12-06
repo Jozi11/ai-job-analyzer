@@ -1,3 +1,11 @@
+from typing import Any, Callable
+
+from app.services.skill_normalizer import normalize_skill
+
+from app.models.parsed_job import ParsedJob
+from app.services.llm_extractor import ExtractionError
+
+
 def skill_counts(predicted, expected):
     tp = len(set(predicted) & set(expected))
     fp = len(set(predicted) - set(expected))
@@ -15,3 +23,49 @@ def aggregate_scores(all_counts):
     f1 = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
 
     return {"precision": precision, "recall": recall, "f1": f1}
+
+
+def _normalize_title(title: str) -> str:
+    return title.strip().casefold()
+
+
+def evaluate_case(
+    case: dict[str, Any], extract: Callable[[str], ParsedJob]
+) -> dict[str, Any]:
+    expected = case["expected"]
+    expected_skills = set(expected["required_skills"])
+
+    try:
+        parsed = extract(case["text"])
+    except ExtractionError:
+        title = None
+        experience_years = None
+        predicted_skills = set()
+        skills = skill_counts([], expected_skills)
+        title_hit = False
+        experience_hit = False
+        failed = True
+    else:
+        title = parsed.title
+        experience_years = parsed.experience_years
+        predicted_skills = set(parsed.required_skills)
+        skills = skill_counts(parsed.required_skills, expected_skills)
+        title_hit = _normalize_title(parsed.title) == _normalize_title(expected["title"])
+        experience_hit = parsed.experience_years == expected["experience_years"]
+        failed = False
+
+    return {
+        "id": case["id"],
+        "split": case["split"],
+        "language": case["language"],
+        "title": title,
+        "expected_title": expected["title"],
+        "experience_years": experience_years,
+        "expected_experience_years": expected["experience_years"],
+        "title_hit": title_hit,
+        "experience_hit": experience_hit,
+        "skills": skills,
+        "missing": sorted(expected_skills - predicted_skills),
+        "extra": sorted(predicted_skills - expected_skills),
+        "failed": failed,
+    }
