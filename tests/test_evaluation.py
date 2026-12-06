@@ -1,14 +1,18 @@
 import pytest
 
-from app.services.evaluation import aggregate_scores, skill_counts
-
 from app.models.parsed_job import ParsedJob
-from app.services.evaluation import evaluate_case
+from app.services.evaluation import aggregate_scores, evaluate_case, skill_counts
 from app.services.llm_extractor import ExtractionError
+
 
 def test_skill_counts():
     counts = skill_counts(predicted=["Python", "Git"], expected=["Python", "SQL"])
     assert counts == {"tp": 1, "fp": 1, "fn": 1}
+
+
+def test_skill_counts_ignores_spelling_variants():
+    counts = skill_counts(predicted=["REST API", "Postgres"], expected=["REST APIs", "PostgreSQL"])
+    assert counts == {"tp": 2, "fp": 0, "fn": 0}
 
 
 def test_aggregate_scores():
@@ -72,6 +76,7 @@ def test_other_errors_are_not_swallowed():
 
     with pytest.raises(ConnectionError):
         evaluate_case(CASE, extract)
+
 
 def test_missing_and_extra_use_normalized_names():
     case = {
