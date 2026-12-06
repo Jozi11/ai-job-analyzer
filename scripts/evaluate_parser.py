@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from app.services.evaluation import aggregate_scores, skill_counts
+from app.services.evaluation import aggregate_scores, evaluate_case
 from app.services.job_parser import parse_job_text
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -13,36 +13,11 @@ def _rate(hits: int, total: int) -> float:
     return hits / total if total else 0.0
 
 
-def _normalize_title(title: str) -> str:
-    return title.strip().casefold()
-
-
-def evaluate_job(job: dict[str, Any]) -> dict[str, Any]:
-    parsed = parse_job_text(job["text"])
-    expected = job["expected"]
-    predicted_skills = set(parsed.required_skills)
-    expected_skills = set(expected["required_skills"])
-
-    return {
-        "id": job["id"],
-        "split": job["split"],
-        "language": job["language"],
-        "title": parsed.title,
-        "expected_title": expected["title"],
-        "experience_years": parsed.experience_years,
-        "expected_experience_years": expected["experience_years"],
-        "title_hit": _normalize_title(parsed.title) == _normalize_title(expected["title"]),
-        "experience_hit": parsed.experience_years == expected["experience_years"],
-        "skills": skill_counts(parsed.required_skills, expected["required_skills"]),
-        "missing": sorted(expected_skills - predicted_skills),
-        "extra": sorted(predicted_skills - expected_skills),
-    }
-
-
 def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
     n = len(results)
     return {
         "jobs": n,
+        "errors": sum(r["failed"] for r in results),
         "title_rate": _rate(sum(r["title_hit"] for r in results), n),
         "experience_rate": _rate(sum(r["experience_hit"] for r in results), n),
         **aggregate_scores([r["skills"] for r in results]),
@@ -52,9 +27,11 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
 def print_summary(label: str, summary: dict[str, Any]) -> None:
     print(
         f"{label:<8} n={summary['jobs']:<3} "
+        f"fail={summary['errors']}/{summary['jobs']} "
         f"P={summary['precision']:.2f} R={summary['recall']:.2f} F1={summary['f1']:.2f} "
         f"title={summary['title_rate']:.0%} exp={summary['experience_rate']:.0%}"
     )
+
 
 def describe_mismatch(r: dict[str, Any]) -> str | None:
     parts = []
@@ -76,7 +53,7 @@ def main() -> None:
     with DATASET_PATH.open(encoding="utf-8") as f:
         jobs = json.load(f)
 
-    results = [evaluate_job(job) for job in jobs]
+    results = [evaluate_case(job, parse_job_text) for job in jobs]
 
     print_summary("all", summarize(results))
     for split in sorted({r["split"] for r in results}):
