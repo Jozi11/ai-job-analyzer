@@ -1,11 +1,13 @@
 from fastapi import FastAPI
 
 from app.models.job import Job
+from app.models.matching import MatchRequest, MatchResponse
 from app.services import job_service
 
 from app.services.job_parser import parse_job_text
 from app.models.parsed_job import JobTextRequest
 from app.models.parsed_job import ParsedJob
+from app.services.matching import match_job
 
 from app.database import Base, engine
 from app.models.job_record import JobRecord  # noqa: F401  (registers the table)
@@ -49,4 +51,11 @@ def get_jobs():
 @app.post("/jobs/parse", response_model=ParsedJob)
 def parse_job(text_request: JobTextRequest):
     return parse_job_text(text_request.text)
+
+
+@app.post("/match", response_model=MatchResponse)
+def match_endpoint(request: MatchRequest):
+    job = parse_job_text(request.job_text)
+    match_result = match_job(job, request.candidate, request.weights)
+    return MatchResponse(job=job, match=match_result)
 
